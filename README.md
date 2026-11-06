@@ -5,7 +5,7 @@ Spec-Driven Development plugin for Claude Code. Templates and workflow: `spec.md
 ## Install
 
 ```
-/plugin marketplace add <seu-usuario-github>/slatebend-sdd
+/plugin marketplace add wolneydev/slatebend-sdd
 /plugin install slate-sdd@slatebend-sdd
 ```
 
