@@ -1,0 +1,14 @@
+{
+  "name": "slatebend-sdd",
+  "description": "Personal marketplace for spec-driven development plugins.",
+  "owner": {
+    "name": "wolney.dev"
+  },
+  "plugins": [
+    {
+      "name": "slate-sdd",
+      "source": "./",
+      "description": "Templates and workflow for spec-driven development."
+    }
+  ]
+}

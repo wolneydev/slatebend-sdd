@@ -1,0 +1,11 @@
+{
+  "name": "slate-sdd",
+  "displayName": "Slatebend SDD",
+  "version": "1.0.0",
+  "description": "Templates and workflow for spec-driven development: spec, design, tasks and review documents for any project.",
+  "author": {
+    "name": "wolney.dev"
+  },
+  "license": "MIT",
+  "keywords": ["sdd", "spec", "design", "docs", "workflow"]
+}
