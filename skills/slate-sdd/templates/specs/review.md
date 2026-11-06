@@ -1,45 +1,47 @@
 ---
 status: pending    # pending | approved | approved-with-notes | changes-requested
 ---
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
 
 # Review: [Feature name]
 
 ## Implementation Report
 
-Filled in by the implementer when finishing `./tasks.md`.
+The implementer fills in this section after the last task in `./tasks.md`.
 
-- **Technical decisions:** [non-obvious choices and why, or `None.`]
-- **Deviations:** [from spec or design, with the reason, or `None.`]
-- **Remaining issues:** [pending items, or `None.`]
+- **Technical decisions:** [each non-obvious choice and its reason, or `None.`]
+- **Deviations:** [each deviation from spec or design and its reason, or `None.`]
+- **Remaining issues:** [each open item, or `None.`]
 
 ## Acceptance Criteria
 
-Every AC from `./spec.md` appears here. Result: `pass` | `partial` | `fail`.
+List every AC from `./spec.md`. Result: `pass` | `partial` | `fail`.
 
 | AC | Result | Evidence |
 | --- | --- | --- |
 | AC1 | [result] | `[test name or command]` |
-| AC2 | [result] | [what was observed] |
+| AC2 | [result] | [observed result] |
 
 ## Checks
 
 - [ ] `[command: test + lint + typecheck + build]` passes.
-- [ ] Every edge case in `./tasks.md` (E1–En) has a passing test.
-- [ ] Diff limited to scope; nothing from **Out of Scope** was added.
-- [ ] **Review Checklist** in `docs/PRINCIPLES.md` applied.
+- [ ] Each edge case in `./tasks.md` (E1–En) has a passing test.
+- [ ] The diff contains only in-scope changes. Nothing from **Out of Scope** is added.
+- [ ] The **Review Checklist** in `docs/PRINCIPLES.md` is applied.
+- [ ] The feature documents follow the slate-sdd **Writing style**.
 
 ## Findings
 
-Severity: `blocker` must be fixed before merge · `major` fixed within this feature · `minor` can wait.
+Severity: `blocker` must be fixed before merge · `major` must be fixed in this feature · `minor` may wait.
 
 - **F1** [severity] `[path:line]` — [problem] → [required action]
 
 ## Verdict
 
-[One or two lines justifying `status` above. If `changes-requested`, list the blocking findings by ID.]
+[Justify the `status` above in 1–2 sentences. If `changes-requested`, list the blocking findings by ID.]
 
 ## Follow-ups
 
-- **Memory:** [entry to add to `docs/MEMORY.md`, or `None.`]
-- **ADR:** [decision that deserves a record in `docs/decisions/`, or `None.`]
-- **New work:** [what should become a new spec, or `None.`]
+- **Memory:** [entry for `docs/MEMORY.md`, or `None.`]
+- **ADR:** [decision to record in `docs/decisions/`, or `None.`]
+- **New work:** [item for a new spec, or `None.`]

@@ -1,18 +1,19 @@
 ---
 status: todo    # todo | in-progress | done | blocked
 ---
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
 
 # [TASK TITLE]
 
 ## Why
 
-[Current problem and why it needs to be solved now. 2–4 lines, no subheadings. Summarizes `./spec.md` → Problem; do not add requirements here.]
+[State the current problem. State why it must be solved now. 2–4 sentences, no subheadings. Summarize `./spec.md` → Problem. Do not add requirements here.]
 
-Expected result: [concrete benefit for the user or system.]
+Expected result: [one concrete, observable benefit for the user or the system.]
 
 ## What
 
-[Desired behavior upon completion, in 1–2 lines.]
+[State the behavior after completion in 1–2 sentences.]
 
 The system must:
 
@@ -21,7 +22,7 @@ The system must:
 
 ### Expected Behavior
 
-One example per AC. Use the real format and language tag in each block (`http`, `json`, `bash`…).
+One example per AC. Use the real format and the language tag in each block (`http`, `json`, `bash`).
 
 #### AC1 — [scenario / endpoint]
 
@@ -45,11 +46,11 @@ Output:
 
 | ID | Scenario | Expected behavior | Covered by test |
 | --- | --- | --- | --- |
-| E1 | [invalid input] | [status / exception / return] | `[test name]` |
-| E2 | [non-existent resource] | [...] | `[...]` |
-| E3 | [external service failure] | [...] | `[...]` |
+| E1 | [invalid input] | [status, exception or return value] | `[test name]` |
+| E2 | [resource does not exist] | [...] | `[...]` |
+| E3 | [external service fails] | [...] | `[...]` |
 
-Follow the existing error pattern in `[path]`.
+Use the error pattern in `[path]`.
 
 ## Out of Scope
 
@@ -58,27 +59,27 @@ This task **does not include**:
 - [item]
 - [item]
 
-If finishing seems to require one of these, stop and report instead of implementing it.
+If completion needs one of these items, stop and report. Do not implement the item.
 
 ## Context
 
 Read first: `./spec.md` (acceptance criteria) and `./design.md` (approach and interfaces).
 
-Relevant files (inspect before implementing):
+Relevant files (read before you implement):
 
-- `[path]` — [responsibility] · use as reference for [pattern]
+- `[path]` — [responsibility] · reference for [pattern]
 - `[path]` — [responsibility]
 
 Task-specific constraints:
 
-- [e.g., maintain compatibility with schema X]
-- [e.g., reuse service Y instead of creating a new one]
+- [e.g., Schema `X` must stay compatible.]
+- [e.g., Use service `Y`. Do not create a new service.]
 
 > General project rules (stack, patterns, dependency policy, error handling) are in `docs/PRINCIPLES.md`. Do not repeat them here.
 
 ## Tasks
 
-Work in order. Run **Verify** before moving to the next task and update **Status** as you go (`todo` | `in-progress` | `done` | `blocked`).
+Do the tasks in order. Run **Verify** before the next task. Update **Status** after each change (`todo` | `in-progress` | `done` | `blocked`).
 
 ### T1: [name]
 
@@ -89,8 +90,8 @@ Work in order. Run **Verify** before moving to the next task and update **Status
 
 **Implementation**
 
-- [technical requirement]
-- [relevant edge case]
+- [technical requirement, one per line]
+- [edge case to handle]
 
 **Verify**
 
@@ -98,7 +99,7 @@ Work in order. Run **Verify** before moving to the next task and update **Status
 [command]
 ```
 
-Expected: [what passing looks like — e.g., "4 tests pass", "returns 201 with the new id".]
+Expected: [pass result with a value — e.g., "4 tests pass", "returns `201` with the new `id`".]
 
 ### T2: [name]
 
@@ -106,17 +107,17 @@ Expected: [what passing looks like — e.g., "4 tests pass", "returns 201 with t
 
 ## Done when
 
-- [ ] Every behavior in **What** works, including the cases in **Edge Cases & Errors**.
-- [ ] New tests added; full suite passing.
+- [ ] Each behavior in **What** works, including each case in **Edge Cases & Errors**.
+- [ ] New tests are added. The full test suite passes.
 - [ ] `[command: test + lint + typecheck + build]` runs without errors.
 - [ ] Manual flow: `[command/request]` → `[expected result]`.
-- [ ] Diff limited to scope; nothing from **Out of Scope** was added.
-- [ ] Report written in `./review.md`.
+- [ ] The diff contains only in-scope changes. Nothing from **Out of Scope** is added.
+- [ ] The report is written in `./review.md`.
 
 ## Report
 
-Upon completion, fill in **Implementation Report** in `./review.md` and repeat it in your reply:
+After completion, fill in **Implementation Report** in `./review.md`. Repeat the report in your reply:
 
-- Non-obvious **technical decisions** you made.
-- **Deviations** from the spec or design (or `None.`)
-- **Remaining issues** / pending items (or `None.`)
+- Each non-obvious **technical decision** and its reason.
+- Each **deviation** from the spec or design (or `None.`).
+- Each **remaining issue** or open item (or `None.`).

@@ -1,14 +1,17 @@
 ---
 status: draft    # draft | approved
 ---
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
 
 # Design: [Feature name]
 
-Implements `./spec.md`. Every AC there must be covered by this design.
+Implements `./spec.md`. This design must cover every AC in `./spec.md`.
 
 ## Approach
 
-[How the solution works in 3–6 lines: the main idea, the components involved and why this approach.]
+Derived from: [AC IDs, constraints and facts from `./spec.md` that set the shape of the solution].
+
+[State the main idea in 3–6 sentences. Name the components. State why this is the simplest approach that satisfies the ACs.]
 
 ## Affected Components
 
@@ -17,7 +20,7 @@ Implements `./spec.md`. Every AC there must be covered by this design.
 
 ## Data Model
 
-[New or changed entities, fields, indexes and migrations.]
+[List new or changed entities, fields, indexes and migrations.]
 
 ```sql
 [schema, migration or type definition]
@@ -25,7 +28,7 @@ Implements `./spec.md`. Every AC there must be covered by this design.
 
 ## Interfaces
 
-Endpoints, functions, events or commands this feature adds or changes.
+Endpoints, functions, events or commands that this feature adds or changes.
 
 ### `[METHOD /path or functionName()]`
 
@@ -45,21 +48,21 @@ Errors: `[status]` when [condition] · `[status]` when [condition].
 
 ## Flow
 
-1. [component] → [component]: [what happens]
-2. [component] → [component]: [what happens]
+1. [component] → [component]: [action]
+2. [component] → [component]: [action]
 
 ## Decisions
 
 Choices local to this feature. A choice that affects the whole project becomes an ADR in `docs/decisions/`.
 
-- **D1** — [choice], because [reason]. Rejected: [alternative] — [why].
+- **D1** — [choice]. Reason: [fact, AC or constraint]. Rejected: [alternative] — [reason].
 
 ## Risks
 
-- [risk] → [mitigation]
+- [risk, with its trigger] → [mitigation]
 
 ## Test Strategy
 
-- **Unit:** [what is tested in isolation]
-- **Integration:** [what is tested across components or against the database]
-- **Manual:** [what is checked by hand, or `None.`]
+- **Unit:** [behavior tested in isolation]
+- **Integration:** [behavior tested across components or against the database]
+- **Manual:** [check done by hand, or `None.`]

@@ -1,8 +1,10 @@
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
+
 # Principles
 
-Rules that apply to every task. If a task conflicts with a rule here, stop and ask before implementing.
+Rules for every task. If a task conflicts with a rule here, stop and ask before you implement.
 
-Keywords: **Must** = always · **Never** = forbidden · **Prefer** = default; deviate only with a stated reason.
+Keywords: **Must** = always · **Never** = forbidden · **Prefer** = default; a deviation needs a stated reason.
 
 ## Stack
 
@@ -27,13 +29,13 @@ Keywords: **Must** = always · **Never** = forbidden · **Prefer** = default; de
 
 ## Code
 
-- **Must** [e.g., follow the boundaries in `docs/ARCHITECTURE.md`]
+- **Must** [e.g., obey the boundaries in `docs/ARCHITECTURE.md`]
 - **Never** [e.g., use `any`]
 - **Prefer** [e.g., small pure functions over classes]
 
 ## Dependencies
 
-- **Never** [e.g., add a dependency without justifying it in the review report]
+- **Never** [e.g., add a dependency without a reason in the review report]
 - **Prefer** [e.g., the standard library or a dependency already in use]
 
 ## Errors & Logging
@@ -43,23 +45,23 @@ Keywords: **Must** = always · **Never** = forbidden · **Prefer** = default; de
 
 ## Testing
 
-- **Must** [e.g., every AC has at least one test]
-- [where tests live and how they are named]
+- **Must** [e.g., each AC has a minimum of one test]
+- [test location and naming rule]
 
 ## Security
 
-- **Must** [e.g., validate every external input at the boundary]
-- **Never** [e.g., commit secrets; config comes from environment variables]
+- **Must** [e.g., validate each external input at the boundary]
+- **Never** [e.g., commit secrets; read configuration from environment variables]
 
 ## Git
 
-- [branch naming]
+- [branch naming rule]
 - [commit message format]
 
 ## Review Checklist
 
-Applied in every `review.md`.
+Apply this checklist in every `review.md`.
 
-- [ ] [e.g., no new warnings]
-- [ ] [e.g., public functions are typed]
-- [ ] [e.g., no secrets or personal data in code or logs]
+- [ ] [e.g., The build has no new warnings.]
+- [ ] [e.g., Each public function has types.]
+- [ ] [e.g., Code and logs contain no secrets and no personal data.]

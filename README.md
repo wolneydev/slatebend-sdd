@@ -20,6 +20,8 @@ You don't need to know the flow — the skill drives it. On every step it detect
 - `/slate-sdd:sdd-feature <name | task.md | description>` — start new work explicitly.
 - Or just talk normally ("nova feature: ...", "o que falta?") — the skill triggers on its own.
 
+All generated documents follow one writing style aimed at the model that reads them: clear, precise sentences inspired by ASD-STE100, and First Principles reasoning (each claim labeled Fact, Assumption or Decision). The style works in the project's language.
+
 Flow: Setup → Spec → Design → Tasks → Implement → Review → Close. Small, obvious changes are triaged to a `tasks.md`-only shortcut.
 
 ## Repo name vs. plugin name

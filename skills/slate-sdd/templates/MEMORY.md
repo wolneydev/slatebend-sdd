@@ -1,25 +1,27 @@
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
+
 # Memory
 
-What the next session needs to know that is not in the other docs. Loaded at the start of every session.
+Information for the next session that is not in the other docs. Every session loads this file at start.
 
-Rules: under ~80 lines · newest first · one line per entry · delete entries that are resolved · an entry that became a permanent rule moves to `PRINCIPLES.md`.
+Rules: maximum 80 lines · newest entry first · one line per entry · delete resolved entries · move an entry that becomes a permanent rule to `PRINCIPLES.md`.
 
 ## Current State
 
 - **Done:** [spec IDs — e.g., `001-login-by-email`]
-- **In progress:** [spec ID] — [where it stopped and the next step]
+- **In progress:** [spec ID] — [last completed step and the next step]
 - **Next:** [spec ID or idea]
 
 ## Gotchas
 
-- [YYYY-MM-DD] [symptom] → [what to do]
+- [YYYY-MM-DD] [symptom] → [action]
 
 ## Preferences
 
-How the owner likes things done, when it is not a rule in `PRINCIPLES.md`.
+Working preferences of the owner that are not rules in `PRINCIPLES.md`.
 
-- [e.g., "explain the plan before editing more than 3 files"]
+- [e.g., "Explain the plan before you edit more than 3 files."]
 
 ## Learnings
 
-- [YYYY-MM-DD] [what worked or failed] → [what to do next time]
+- [YYYY-MM-DD] [result that worked or failed] → [action for the next time]

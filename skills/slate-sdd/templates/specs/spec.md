@@ -1,39 +1,47 @@
 ---
 status: draft    # draft | approved
 ---
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
 
 # [Feature name]
 
 ## Problem
 
-[Who is affected, what fails or hurts today, and why it matters now. 2–4 lines, no subheadings.]
+[Name the affected user. State what fails today. State why it matters now. 2–4 sentences, no subheadings.]
 
-Expected result: [observable outcome — e.g., "users reset their password without contacting support".]
+Expected result: [one observable outcome — e.g., "The user resets the password without a support ticket."]
+
+## Facts & Assumptions
+
+The base for every AC below. Verify an assumption before design, or record it as a `Q`.
+
+- **Fact:** [verified statement] — source: `[file, command, data or document]`
+- **Assumption:** [unverified statement] → verify by: [check, test or question]
 
 ## Acceptance Criteria
 
-One behavior per criterion, testable on its own. These IDs are used in `design.md`, `tasks.md` and `review.md`.
+One behavior per criterion. Each criterion is testable alone. `design.md`, `tasks.md` and `review.md` use these IDs.
 
-- **AC1** — Given [context], when [action], then [observable result].
-- **AC2** — Given [context], when [action], then [observable result].
+- **AC1** — Given [context], when [actor] [action], then [observable result with a value].
+- **AC2** — Given [context], when [actor] [action], then [observable result with a value].
 
 ## Constraints
 
-Non-functional requirements this feature must respect.
+Non-functional requirements. Each constraint has a number or a verifiable condition.
 
-- [e.g., p95 response time under 300 ms]
-- [e.g., no personal data in logs]
-- [e.g., API v1 clients keep working]
+- [e.g., The p95 response time must be less than 300 ms.]
+- [e.g., Logs must not contain personal data.]
+- [e.g., API v1 clients must work without changes.]
 
 ## Out of Scope
 
 This feature **does not include**:
 
-- [item] — [why, or where it will be handled]
+- [item] — [reason, or the spec that handles it]
 
 ## Open Questions
 
-Record doubts here instead of guessing. Design does not start while a `blocking` question is open.
+Record each doubt here. Do not guess. Design must not start while a `blocking` question is open.
 
 - **Q1** [blocking] — [question] → [answer, or `open`]
 - **Q2** [non-blocking] — [question] → [answer, or `open`]

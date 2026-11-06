@@ -1,10 +1,12 @@
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
+
 # [Product name]
 
-[One paragraph: what the product is, who it is for and the main problem it solves.]
+[State what the product is, who uses it, and the main problem it solves. Maximum 3 sentences.]
 
 ## Problem
 
-[What users struggle with today without this product. 2–4 lines.]
+[State what users cannot do today without this product. 2–4 sentences.]
 
 ## Users
 
@@ -13,26 +15,26 @@
 
 ## Goals
 
-- [measurable goal — e.g., "onboarding takes under 5 minutes"]
+- [measurable goal — e.g., "Onboarding takes less than 5 minutes."]
 
 ## Non-goals
 
-What the product deliberately does not do.
+Functions that the product does not provide, by decision.
 
-- [item] — [why]
+- [item] — [reason]
 
 ## Capabilities
 
-What the product does today. Link each one to its spec when there is one.
+Functions that the product provides today. Link each capability to its spec, if a spec exists.
 
-- **[Capability]** — [one line] · `docs/specs/[NNN-feature-name]/`
+- **[Capability]** — [one sentence] · `docs/specs/[NNN-feature-name]/`
 
 ## Business Rules
 
-Domain rules the code must respect in every feature.
+Domain rules that every feature must obey.
 
-- [e.g., "an order cannot be edited after payment"]
+- [e.g., "The system must not allow changes to an order after payment."]
 
 ## Success Metrics
 
-- [metric] — [current value] → [target]
+- [metric] — [current value] → [target value]

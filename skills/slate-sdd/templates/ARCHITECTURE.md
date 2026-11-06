@@ -1,27 +1,29 @@
+<!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
+
 # Architecture
 
-[What the system is made of and how a request travels through it. 3–5 lines.]
+[List the parts of the system. State the path of one request through the parts. 3–5 sentences.]
 
 ## Components
 
 | Component | Path | Responsibility | Depends on |
 | --- | --- | --- | --- |
-| [name] | `[path/]` | [one line] | [components] |
-| [name] | `[path/]` | [one line] | [components] |
+| [name] | `[path/]` | [one sentence] | [components] |
+| [name] | `[path/]` | [one sentence] | [components] |
 
 ## Boundaries
 
-Who may talk to whom. Breaking a boundary requires an ADR.
+Allowed communication between components. A change to a boundary needs an ADR.
 
-- [e.g., only `repositories/` access the database]
-- [e.g., `domain/` never imports from `api/`]
+- [e.g., Only `repositories/` accesses the database.]
+- [e.g., `domain/` must not import from `api/`.]
 
 ## Main Flows
 
 ### [Flow name — e.g., Checkout]
 
-1. [component] → [component]: [what happens]
-2. [component] → [component]: [what happens]
+1. [component] → [component]: [action]
+2. [component] → [component]: [action]
 
 ## Data
 
@@ -37,8 +39,8 @@ Who may talk to whom. Breaking a boundary requires an ADR.
 
 ## Cross-cutting
 
-- **Auth:** [how it works and where it lives]
-- **Config:** [environment variables and where they are read]
+- **Auth:** [mechanism and location in the code]
+- **Config:** [environment variables and the code that reads them]
 - **Logging / observability:** [tool and pattern]
 
 ## Directory Map
@@ -49,7 +51,7 @@ Who may talk to whom. Breaking a boundary requires an ADR.
 
 ## Diagram
 
-Optional summary of the sections above; the text is the source of truth.
+Optional. The diagram summarizes the sections above. If the diagram and the text differ, the text is correct.
 
 ```mermaid
 flowchart LR

@@ -13,7 +13,7 @@ Every feature moves through `spec.md` → `design.md` → `tasks.md` → impleme
 
 1. **Detect the state** (see *State detection*). Do this silently — read files, don't ask the user where they are.
 2. **Absorb the input.** Whatever the user sent — a `task.md` path, a pasted document, a sentence, "continue", "ok" — map it onto the current step (see *Handling input*).
-3. **Do the step's work yourself.** Draft the document from what you know: the input, `docs/PRODUCT.md`, `docs/PRINCIPLES.md`, `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`, and the code itself. Inspect the codebase instead of asking things the code answers (stack, commands, file paths, existing patterns).
+3. **Do the step's work yourself.** Draft the document from what you know: the input, `docs/PRODUCT.md`, `docs/PRINCIPLES.md`, `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`, and the code itself. Inspect the codebase instead of asking things the code answers (stack, commands, file paths, existing patterns). Write every document per *Writing style* and run its self-check before you show the document.
 4. **Ask only the gaps** (see *Asking questions*). Never ask for something you already drafted with reasonable confidence — show it and let the user correct it.
 5. **Close with the guide block** (see *Guide block*). Every reply ends with it, no exceptions.
 
@@ -110,7 +110,7 @@ One `T` at a time: set `in-progress`, implement, run its **Verify**, set `done` 
 
 ### Review
 
-Fill `review.md`: Implementation Report, every AC with result and evidence, run the full test/lint/build commands, apply the PRINCIPLES review checklist, list findings. Present the verdict. Fix `blocker`/`major` findings if the user agrees, then re-review.
+Fill `review.md`: Implementation Report, every AC with result and evidence, run the full test/lint/build commands, apply the PRINCIPLES review checklist, list findings. Check the feature documents against *Writing style*. Record each violation as a `minor` finding. Present the verdict. Fix `blocker`/`major` findings if the user agrees, then re-review.
 
 ### Close
 
@@ -138,6 +138,8 @@ End **every** reply with this block (in the user's language), so the user never 
 
 If nothing is needed from the user, say so and say what you'll do next on "continue".
 
+The guide block and chat messages do not need the full *Writing style* self-check. Keep them short and direct.
+
 ## Document rules
 
 - Replace every `[placeholder]`, `NNN` and `YYYY-MM-DD`. An empty section becomes `None.` — never delete the heading.
@@ -145,6 +147,44 @@ If nothing is needed from the user, say so and say what you'll do next on "conti
 - Read `docs/PRINCIPLES.md` before `design.md` and before implementing any task.
 - If a requirement is unclear, add a `Q` and ask rather than guess. If a task conflicts with `PRINCIPLES.md`, stop and ask.
 - Each fact lives in one document; others point to it.
+
+## Writing style (every document)
+
+The next model reads these documents and acts on them. Write so that each sentence has one meaning only. These rules apply in every language. Portuguese equivalents are in parentheses.
+
+### Clarity & Precision (inspired by ASD-STE100)
+
+1. **One idea per sentence.** Use a maximum of 20 words in an instruction. Use a maximum of 25 words in a description.
+2. **One instruction per sentence.** Use the imperative for actions. Write "Return `404`." Do not write "The system should probably return 404."
+3. **Active voice, present tense.** Name the actor: the user, the system, or a component by its name.
+4. **One term = one meaning.** Use the exact term from `docs/GLOSSARY.md`. Do not use synonyms for the same concept. When you use a new domain term, add the term to `GLOSSARY.md`.
+5. **Requirement keywords:** use only **must / must not / may** (**deve / não deve / pode**). Do not use "should", "ideally", "try to", "if possible" ("deveria", "idealmente", "tentar", "se possível").
+6. **Quantify.** Replace each vague word with a number, a unit or an observable result. Do not use these words without a number: fast, slow, many, few, large, small, robust, easy, simple, properly, user-friendly, some, "etc.", "and so on" (rápido, lento, muitos, poucos, grande, robusto, fácil, adequado, alguns, "etc.").
+   - Wrong: "The page loads fast." Correct: "The page loads in less than 2 s (p95)."
+7. **No idioms, metaphors, jokes, filler words or marketing tone.**
+8. **No unclear pronouns.** If "it", "this" or "that" ("ele", "isso", "este") can refer to two nouns, repeat the noun.
+9. **Structure over prose.** Prefer lists and tables. A paragraph has a maximum of 3 sentences.
+10. **Exact names in `code`.** Write identifiers, paths, commands, fields and values in backticks. Do not paraphrase them.
+
+### First Principles
+
+1. **Start from facts.** Habit and analogy are not reasons. "Other projects do X" is not a reason.
+2. **Label each claim that matters:**
+   - **Fact** — verified. Give the source: file path, command output, data or document.
+   - **Assumption** — not verified. Write how to verify it.
+   - **Decision** — a choice. Give the reason, derived from facts or constraints.
+3. **Trace each decision** to a problem, an `AC` or a constraint. If a decision has no trace, remove it.
+4. **Need before solution.** Write in this order: problem → constraints → the simplest solution that satisfies them.
+5. **Simplest option first.** Choose the simplest option that satisfies all ACs. Each added component, dependency or step needs a stated reason.
+
+### Self-check (run before you show a document)
+
+- [ ] No `[placeholder]`, `NNN` or `YYYY-MM-DD` remains.
+- [ ] No banned word from rules 5 and 6 remains.
+- [ ] Each sentence is within the word limit of rule 1.
+- [ ] Each domain term is in `docs/GLOSSARY.md`.
+- [ ] Each `D` and each **Decision** has a reason.
+- [ ] Each unverified claim is labeled **Assumption** and has a verification method.
 
 ## Reference
 
