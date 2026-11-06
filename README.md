@@ -13,9 +13,14 @@ Repeat these two lines on every machine where you want it available — nothing 
 
 ## Use
 
-- `/slate-sdd:sdd-init` — set up `docs/` in the current project (first time only).
-- `/slate-sdd:sdd-feature <name>` — start a new feature with the full spec → design → tasks → review flow.
-- Or just ask normally ("crie uma spec para X") — the `slate-sdd` skill triggers on its own when relevant.
+You don't need to know the flow — the skill drives it. On every step it detects where the project is, drafts the documents itself, asks only what it can't infer (always with a suggested answer, so "ok" is enough), and ends each reply with what comes next.
+
+- `/slate-sdd:sdd [task.md | description | continue]` — the single entry point. Send a `task.md`, paste a requirement, or just say "continue".
+- `/slate-sdd:sdd-init` — set up `docs/` explicitly (the skill also does it automatically when missing).
+- `/slate-sdd:sdd-feature <name | task.md | description>` — start new work explicitly.
+- Or just talk normally ("nova feature: ...", "o que falta?") — the skill triggers on its own.
+
+Flow: Setup → Spec → Design → Tasks → Implement → Review → Close. Small, obvious changes are triaged to a `tasks.md`-only shortcut.
 
 ## Repo name vs. plugin name
 
@@ -37,6 +42,7 @@ skills/slate-sdd/
   SKILL.md             # the workflow instructions
   templates/           # the actual document templates, copied into projects
 commands/
+  sdd.md               # /slate-sdd:sdd — guided entry point
   sdd-init.md          # /slate-sdd:sdd-init
   sdd-feature.md       # /slate-sdd:sdd-feature
 ```

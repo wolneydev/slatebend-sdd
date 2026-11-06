@@ -2,7 +2,4 @@
 description: Set up the docs/ structure for spec-driven development in this project
 ---
 
-Use the `slate-sdd` skill to set up spec-driven development in this project:
-
-1. If `docs/PRODUCT.md` does not exist yet, copy the project-level templates from the `slate-sdd` skill into `docs/` as described in that skill's "Setting up a new project" section, then help me fill in `PRODUCT.md` and `PRINCIPLES.md` by asking what the project is, its stack, and its main commands (test, lint, build).
-2. If `docs/PRODUCT.md` already exists, tell me it's already set up and ask if I want to start a new feature instead.
+Use the `slate-sdd` skill's **Setup** step: copy the project-level templates into `docs/` without overwriting existing files, pre-fill `PRINCIPLES.md` (stack, commands) and `ARCHITECTURE.md` from the repository, then ask me only what the code can't tell (what the product is, for whom, goals, business rules). If `docs/` is already set up, say so and ask for the first task — I can send a `task.md` or describe it. End with the guide block.

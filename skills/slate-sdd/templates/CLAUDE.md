@@ -15,7 +15,7 @@
 
 ## Workflow
 
-Every feature lives in `docs/specs/NNN-feature-name/` (copy `docs/specs/000-template/`) and moves in this order:
+Every feature lives in `docs/specs/NNN-feature-name/` and moves in this order (run `/slate-sdd:sdd` to be guided through it):
 
 1. `spec.md` — what and why. Needs `status: approved` before design starts.
 2. `design.md` — how. Needs `status: approved` before tasks start.
