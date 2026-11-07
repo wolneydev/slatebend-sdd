@@ -45,3 +45,22 @@ Record each doubt here. Do not guess. Design must not start while a `blocking` q
 
 - **Q1** [blocking] — [question] → [answer, or `open`]
 - **Q2** [non-blocking] — [question] → [answer, or `open`]
+
+## Handoff → design.md
+
+Write this block last. The next step reads this block first. List IDs and new information only. Do not copy text from the sections above.
+
+```yaml
+handoff:
+  from: spec.md
+  to: design.md            # research.md, if a key choice needs investigation
+  summary: "[One sentence: what this feature delivers and for whom.]"
+  must_cover: [AC1, AC2]   # every AC; design.md maps each one
+  must_respect:
+    - "[Constraint that limits the design]"
+  verify_first:
+    - "[Assumption to verify before the approach is chosen]"
+  decided_by_user:
+    - "Q1 → [answer]"
+  open_non_blocking: [Q2]  # design records a default for each
+```

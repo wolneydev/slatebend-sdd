@@ -17,7 +17,31 @@ Every feature moves through `spec.md` → `design.md` → `tasks.md` → impleme
 4. **Ask only the gaps** (see *Asking questions*). Never ask for something you already drafted with reasonable confidence — show it and let the user correct it.
 5. **Close with the guide block** (see *Guide block*). Every reply ends with it, no exceptions.
 
+Every step is connected to the next one by a **Handoff** block (see *Handoffs*). Read the previous step's Handoff before you start a step. Write your step's Handoff before you ask for approval.
+
 Speak to the user in the language they write in. Write the documents in the language the project's existing docs use (English if there are none yet, unless the user asks otherwise).
+
+## Handoffs (how the steps connect)
+
+Each feature document ends with a `handoff:` YAML block. The block is the contract between two steps. It keeps the user, the current step and the next step on the same page.
+
+| From | Block | To | The next step must |
+| --- | --- | --- | --- |
+| `spec.md` | `## Handoff → design.md` | `design.md` (or `research.md`) | Map each `must_cover` AC in `coverage`. Respect each `must_respect` item. Verify each `verify_first` item. Give each `open_non_blocking` Q a default `D`. |
+| `research.md` | `## Handoff → design.md` | `design.md` | Record `recommendation` as the `adopt_as` `D` entry, with `deciding_fact` as its reason. |
+| `design.md` | `## Handoff → tasks.md` | `tasks.md` | Create a minimum of one `T` per `coverage` AC. List each `files` entry and each `decisions_to_follow` entry in section 3. Use `tests_required` for the test level of each `T`. |
+| `tasks.md` | `## 8. Handoff → review.md` | `review.md` | Fill the traceability matrix from `ac_evidence`, `coverage` and `must_cover`. Copy `deviations` and `blocked` to the Implementation Report. |
+| `review.md` | `## Follow-ups` (`to: close`) | Close, next spec | Apply `capability`, `memory_entries` and `adrs_to_create`. Offer `next_work` as the next feature. |
+
+Rules:
+
+1. **Read first.** Start each step with the previous Handoff. Then read the full upstream documents only where you need detail.
+2. **Consume every item.** Each item in a Handoff must appear in the next document. Before you show the next document, check for orphans: an AC with no design entry, a design entry with no `T`, a `T` with no test, an AC with no evidence. Fix each orphan, or ask the user.
+3. **IDs, not copies.** A Handoff lists IDs and new information. The details stay in their sections.
+4. **Write last, show at the gate.** Write the Handoff after the rest of the document. At each approval gate, show the Handoff as the summary that the user approves.
+5. **Upstream change → re-flow.** If an approved document changes (new AC, changed constraint, changed decision), update its Handoff. Then set each affected downstream document back to `status: draft` and tell the user which documents changed.
+6. **Wrong Handoff → fix the source.** If the next step finds an error in a Handoff, correct the upstream document and its Handoff. Do not work around the error.
+7. **Memory pointer.** `docs/MEMORY.md` → *In progress* names the last Handoff written (e.g., `002-x — design.md handoff written, next: tasks`).
 
 ## State detection
 
@@ -31,8 +55,8 @@ Check in this order and stop at the first match:
 | 4 | Active feature has `spec.md` with `status: draft` | **Spec** |
 | 5 | `spec.md` approved, `design.md` missing or `status: draft` | **Design** |
 | 6 | `design.md` approved, `tasks.md` still has template placeholders | **Tasks** (planning) |
-| 7 | `tasks.md` has any `T` not `done` | **Implement** — next `T` |
-| 8 | All `T` done, `review.md` `status: pending` | **Review** |
+| 7 | `tasks.md` → section 6 has any unchecked `- [ ] **T…**` item | **Implement** — next `T` |
+| 8 | All `T` items are `[x]`, `review.md` `status: pending` | **Review** |
 | 9 | `review.md` approved / approved-with-notes | **Close** — memory + state, then offer the next feature |
 
 **Active feature** = the one named in `docs/MEMORY.md` → *Current State* → **In progress**; if that is empty, the highest-numbered `docs/specs/NNN-*/` whose `review.md` is not approved. If several are open and the user didn't name one, ask which (one question, list them).
@@ -42,7 +66,7 @@ A quick way to read the state:
 ```bash
 ls docs/ docs/specs/ 2>/dev/null
 grep -H '^status:' docs/specs/*/*.md 2>/dev/null
-grep -H -- '- \*\*Status:\*\*' docs/specs/*/tasks.md 2>/dev/null
+grep -H -E -- '^- \[[ x]\] \*\*T[0-9]+' docs/specs/*/tasks.md 2>/dev/null
 ```
 
 ## Handling input
@@ -94,27 +118,27 @@ Never overwrite existing files. Then **pre-fill from the repo before asking anyt
 
 ### Spec
 
-Fill `spec.md` from the input. Every AC must be *Given/When/Then* and testable on its own — rewrite vague requirements into ACs yourself and show them. Each unknown that blocks design becomes a `Q [blocking]`; minor unknowns become `Q [non-blocking]` with your suggested answer. Present a short summary (Problem, ACs, Out of Scope, open Qs) and ask for approval. **Gate:** design starts only when no `blocking` Q is open and the user approved (or told you to proceed without asking) → set `status: approved`.
+Fill `spec.md` from the input. Every AC must be *Given/When/Then* and testable on its own — rewrite vague requirements into ACs yourself and show them. Each unknown that blocks design becomes a `Q [blocking]`; minor unknowns become `Q [non-blocking]` with your suggested answer. If the work comes from an earlier review, read that review's `next_work` first. Fill in the *Handoff → design.md* block. Show a short summary (Problem, ACs, Out of Scope, open Qs) and the Handoff, and ask for approval. **Gate:** design starts only when no `blocking` Q is open and the user approved (or told you to proceed without asking) → set `status: approved`.
 
 ### Design
 
-Read `docs/PRINCIPLES.md` and `docs/ARCHITECTURE.md`, and inspect the code paths involved. Draft the full `design.md` yourself; cover every AC (say which part covers which). Make the local decisions yourself as `D` entries with a reason; only bring to the user decisions that are costly to reverse or a matter of preference, each with your recommendation. A decision affecting the whole project → propose an ADR in `docs/decisions/`. Show a short summary and ask for approval. **Gate:** same as spec.
+Read `./spec.md` → *Handoff* (and `./research.md` → *Handoff*, if it exists), `docs/PRINCIPLES.md` and `docs/ARCHITECTURE.md`, and inspect the code paths involved. Draft the full `design.md` yourself; cover every `must_cover` AC. Fill in the *Handoff → tasks.md* block, with every AC in `coverage` and `tests_required`. Make the local decisions yourself as `D` entries with a reason; only bring to the user decisions that are costly to reverse or a matter of preference, each with your recommendation. A decision affecting the whole project → propose an ADR in `docs/decisions/`. Show a short summary and ask for approval. **Gate:** same as spec.
 
 ### Tasks
 
-Fill `tasks.md` from spec + design: small `T`s in dependency order, each with *Covers*, *Files*, and a real **Verify** command from `PRINCIPLES.md` → Commands. Every AC is covered by at least one `T`; every edge case `E` has a test. No approval gate unless the user asked for one — show the task list and move to Implement.
+Before you plan, read `./design.md` → *Handoff* (full flow), `docs/MEMORY.md` and section 7 of earlier `docs/specs/*/tasks.md` files. Reuse each listed pattern, utility and service. Do not plan an approach listed in `do_not_repeat`. Fill `tasks.md` from spec + design. Leave section 7 as a template until implementation ends. Write the BLUF last, after the other sections. Section 4 records every clarification from the user (in the full flow, point to the spec's `Q` IDs). Section 6 lists small `T` items in dependency order; each item names the AC it covers and its test file and test case. Every AC is covered by at least one `T`. Write error and edge-case behaviors as their own `T` items. The **Final Verification Command** uses the real commands from `PRINCIPLES.md` → Commands. No approval gate unless the user asked for one — show the BLUF and the checklist and move to Implement.
 
 ### Implement
 
-One `T` at a time: set `in-progress`, implement, run its **Verify**, set `done` (or `blocked` with the reason). After each `T`, report in 2–3 lines and continue to the next one unless something failed, a `T` conflicts with `PRINCIPLES.md`, or finishing needs something in **Out of Scope** — then stop and ask. Keep `docs/MEMORY.md` → *In progress* pointing at the current `T`.
+One `T` at a time: set the front matter to `status: in-progress`, implement the item, write or update its test, run that test, then mark the item `[x]`. If the item is blocked, add `- **Blocked:** [reason]` under it and set `status: blocked`. After the last item, run the **Final Verification Command** and set `status: done`. Then fill in section 7 (*Learning Memorandum*) and copy its entries to `docs/MEMORY.md`: `implemented_patterns` and `state_changes` → *Learnings*, `do_not_repeat` → *Gotchas*, one dated line each. Do this in the small flow too, because the small flow has no Close step. Last, fill in section 8 (*Handoff → review.md*), with a test in `ac_evidence` for each AC. After each `T`, report in 2–3 lines and continue to the next one unless something failed, a `T` conflicts with `PRINCIPLES.md`, or finishing needs something in **Out of Scope** — then stop and ask. Keep `docs/MEMORY.md` → *In progress* pointing at the current `T`.
 
 ### Review
 
-Fill `review.md`: Implementation Report, every AC with result and evidence, run the full test/lint/build commands, apply the PRINCIPLES review checklist, list findings. Check the feature documents against *Writing style*. Record each violation as a `minor` finding. Present the verdict. Fix `blocker`/`major` findings if the user agrees, then re-review.
+Read `./tasks.md` → *8. Handoff* first. Fill `review.md`: Implementation Report from the tasks Handoff, the traceability matrix (every `must_cover` AC → `coverage` → `T` → `ac_evidence` → result; an empty cell is a `blocker`), run the full test/lint/build commands, apply the PRINCIPLES review checklist, list findings. Check the feature documents against *Writing style*. Record each violation as a `minor` finding. Fill in the Follow-ups Handoff (`to: close`). Present the verdict and the Handoff. Fix `blocker`/`major` findings if the user agrees, then re-review.
 
 ### Close
 
-Move lasting lessons to `docs/MEMORY.md`, update *Current State* (**Done** += this feature, **In progress** cleared), add the capability to `PRODUCT.md` → Capabilities, create any ADR from Follow-ups. Then offer the next item (from *Next*, from review Follow-ups, or "send me the next task").
+Consume the review Handoff: add `memory_entries` to `docs/MEMORY.md`, add `capability` to `PRODUCT.md` → Capabilities, create each ADR in `adrs_to_create`. Update *Current State* (**Done** += this feature, **In progress** cleared, **Next** = `next_work`). Then offer the first `next_work` item as the next feature, or ask for the next task.
 
 ## Asking questions
 
@@ -143,7 +167,7 @@ The guide block and chat messages do not need the full *Writing style* self-chec
 ## Document rules
 
 - Replace every `[placeholder]`, `NNN` and `YYYY-MM-DD`. An empty section becomes `None.` — never delete the heading.
-- Use IDs (`AC`, `Q`, `D`, `T`, `E`, `F`) to cross-reference between documents instead of copying text.
+- Use IDs (`AC`, `Q`, `D`, `T`, `F`) to cross-reference between documents instead of copying text.
 - Read `docs/PRINCIPLES.md` before `design.md` and before implementing any task.
 - If a requirement is unclear, add a `Q` and ask rather than guess. If a task conflicts with `PRINCIPLES.md`, stop and ask.
 - Each fact lives in one document; others point to it.

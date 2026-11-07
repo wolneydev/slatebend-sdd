@@ -3,121 +3,114 @@ status: todo    # todo | in-progress | done | blocked
 ---
 <!-- Write per slate-sdd "Writing style": short sentences, active voice, one term = one meaning, must/must not/may, quantify, label Fact/Assumption/Decision. -->
 
-# [TASK TITLE]
+# TASK: [Task Title / ID]
 
-## Why
+Reads first: `./design.md` → **Handoff** (full flow) and `docs/MEMORY.md`. Each `coverage` AC becomes a minimum of one `T`. Each `files` entry appears in section 3. Each `decisions_to_follow` entry appears in section 3.
 
-[State the current problem. State why it must be solved now. 2–4 sentences, no subheadings. Summarize `./spec.md` → Problem. Do not add requirements here.]
+> **BLUF (Bottom Line Up Front):** [1–2 sentence summary of what is being delivered, the exact technical change, and the key user outcome.]
 
-Expected result: [one concrete, observable benefit for the user or the system.]
+---
 
-## What
+## 1. What
+[Direct summary of the target behavior, API endpoint, or component being modified or created.]
 
-[State the behavior after completion in 1–2 sentences.]
+- **Core Deliverable:** [Primary feature/fix]
+- **Target Component/System:** [Name of system/service/module]
 
-The system must:
+---
 
-- [behavior] (AC1)
-- [behavior] (AC2)
+## 2. Why It Matters
+[Business/technical rationale for why this task is critical right now and what issue it resolves.]
 
-### Expected Behavior
+- **Impact:** [Business/User value]
+- **Problem Solved:** [Concise description of the pain point]
 
-One example per AC. Use the real format and the language tag in each block (`http`, `json`, `bash`).
+---
 
-#### AC1 — [scenario / endpoint]
+## 3. How It Will Be Done
+[Technical approach and high-level execution strategy. In the full flow, summarize `./design.md` and refer to its `D` IDs.]
 
-Input:
+- **Architectural Approach:** [Pattern/framework strategy]
+- **Key Files Modified/Created:**
+  - `path/to/file.ext` — [Responsibility]
+  - `path/to/file.ext` — [Responsibility]
 
-```text
-[request, command or call]
-```
+---
 
-Output:
+## 4. User Q&A Context
+[Record of clarifications gathered from the user before starting implementation. In the full flow, refer to the `Q` IDs in `./spec.md`.]
 
-```text
-[response, return value or resulting state]
-```
+- **Q:** [Clarification question asked to the user]
+  - **A:** [User's response/decision]
+- **Q:** [Clarification question asked to the user]
+  - **A:** [User's response/decision]
 
-#### AC2 — [scenario / endpoint]
+---
 
-...
+## 5. User Flow / Navigation (Breadcrumbs)
+> *Skip if not applicable (e.g., pure backend/refactoring tasks). Write `None.`*
 
-## Edge Cases & Errors
+`[App Section]` > `[Page / Screen]` > `[Component]` > `[Action / Target Feature]`
 
-| ID | Scenario | Expected behavior | Covered by test |
-| --- | --- | --- | --- |
-| E1 | [invalid input] | [status, exception or return value] | `[test name]` |
-| E2 | [resource does not exist] | [...] | `[...]` |
-| E3 | [external service fails] | [...] | `[...]` |
+*Example:* `Settings` > `Billing & Plans` > `Payment Methods` > `Add New Credit Card Modal`
 
-Use the error pattern in `[path]`.
+---
 
-## Out of Scope
+## 6. Deliverables & Test Summary
 
-This task **does not include**:
+### Scope Checklist & Verification
 
-- [item]
-- [item]
+Each item is one task `T`, done in order. Mark `[x]` only after its test passes. Include error and edge-case behaviors as items. If an item is blocked, add `- **Blocked:** [reason]` under it.
 
-If completion needs one of these items, stop and report. Do not implement the item.
+- [ ] **T1:** [Specific deliverable/behavior] (covers AC1)
+  - **Covered by Test:** `[path/to/test_file.spec.ts]` (`test_case_name`)
+- [ ] **T2:** [Specific deliverable/behavior] (covers AC2)
+  - **Covered by Test:** `[path/to/test_file.spec.ts]` (`test_case_name`)
+- [ ] **T3:** [Specific deliverable/behavior] (covers AC2)
+  - **Covered by Test:** `[path/to/test_file.spec.ts]` (`test_case_name`)
 
-## Context
-
-Read first: `./spec.md` (acceptance criteria) and `./design.md` (approach and interfaces).
-
-Relevant files (read before you implement):
-
-- `[path]` — [responsibility] · reference for [pattern]
-- `[path]` — [responsibility]
-
-Task-specific constraints:
-
-- [e.g., Schema `X` must stay compatible.]
-- [e.g., Use service `Y`. Do not create a new service.]
-
-> General project rules (stack, patterns, dependency policy, error handling) are in `docs/PRINCIPLES.md`. Do not repeat them here.
-
-## Tasks
-
-Do the tasks in order. Run **Verify** before the next task. Update **Status** after each change (`todo` | `in-progress` | `done` | `blocked`).
-
-### T1: [name]
-
-- **Status:** todo
-- **Covers:** AC1, E1
-- **Depends on:** None
-- **Files:** `[file]`, `[file]`
-
-**Implementation**
-
-- [technical requirement, one per line]
-- [edge case to handle]
-
-**Verify**
-
+### Final Verification Command
 ```bash
-[command]
+[command to run test + lint + typecheck]
 ```
 
-Expected: [pass result with a value — e.g., "4 tests pass", "returns `201` with the new `id`".]
+---
 
-### T2: [name]
+## 7. Learning Memorandum (Agent Memory Log)
+> **Notice to AI Agent:** Parse and store the record below into memory (`docs/MEMORY.md`) to avoid duplicating implemented logic, patterns, or architecture in future tasks. Fill it in after the **Final Verification Command** passes.
 
-...
+```yaml
+memorandum:
+  task_id: "[TASK-ID]"
+  completed_at: "[YYYY-MM-DD]"
+  implemented_patterns:
+    - "[Key architectural design decision or pattern established]"
+    - "[Reusable utility, hook, or service added]"
+  state_changes:
+    - "[Database schema updates, new API endpoints, or state mutations introduced]"
+  do_not_repeat:
+    - "[Deprecated pattern or rejected approach that must not be attempted again]"
+```
 
-## Done when
+---
 
-- [ ] Each behavior in **What** works, including each case in **Edge Cases & Errors**.
-- [ ] New tests are added. The full test suite passes.
-- [ ] `[command: test + lint + typecheck + build]` runs without errors.
-- [ ] Manual flow: `[command/request]` → `[expected result]`.
-- [ ] The diff contains only in-scope changes. Nothing from **Out of Scope** is added.
-- [ ] The report is written in `./review.md`.
+## 8. Handoff → review.md
+> *Small flow without `review.md`: write `to: MEMORY.md` and fill in only `status`, `completed` and `deviations`.*
 
-## Report
+Write this block last. The next step reads this block first. List IDs and new information only. Do not copy text from the sections above.
 
-After completion, fill in **Implementation Report** in `./review.md`. Repeat the report in your reply:
-
-- Each non-obvious **technical decision** and its reason.
-- Each **deviation** from the spec or design (or `None.`).
-- Each **remaining issue** or open item (or `None.`).
+```yaml
+handoff:
+  from: tasks.md
+  to: review.md
+  status: done             # done | blocked
+  completed: [T1, T2, T3]
+  blocked:
+    - "[T-ID] — [reason]"
+  ac_evidence:             # every AC → the test that proves it
+    AC1: "[path/to/test_file]::[test_case_name] (T1)"
+    AC2: "[path/to/test_file]::[test_case_name] (T2, T3)"
+  deviations:
+    - "[Deviation from spec or design] — reason: [...]"
+  verification_result: "[Final Verification Command result — e.g., 42 tests pass, 0 lint errors]"
+```

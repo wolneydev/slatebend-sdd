@@ -52,10 +52,14 @@ You can also talk normally ("nova feature: …", "o que falta?"). The skill star
 | **Triage** | `docs/specs/NNN-name/` | Small fix → `tasks.md` only · feature → full flow · open choice → adds `research.md` |
 | **Spec** | `spec.md` — problem, facts & assumptions, acceptance criteria (`AC`), open questions (`Q`) | Your approval; no `blocking` `Q` open |
 | **Design** | `design.md` — approach, interfaces, decisions (`D`) | Your approval |
-| **Tasks** | `tasks.md` — ordered tasks (`T`), each with a verify command | — |
-| **Implement** | Code, one `T` at a time, verified before the next | Stops on failure or conflict with `PRINCIPLES.md` |
+| **Tasks** | `tasks.md` — BLUF, what / why / how, user Q&A, user flow, a checklist of tasks (`T`) with their tests, and a learning memorandum filled after implementation | — |
+| **Implement** | Code, one `T` at a time; each `T` is checked only after its test passes | Stops on failure or conflict with `PRINCIPLES.md` |
 | **Review** | `review.md` — each `AC` checked, test/lint/build run, findings (`F`) | Your approval |
 | **Close** | `MEMORY.md` and `PRODUCT.md` updated, ADRs created | Offers the next task |
+
+### Handoffs between steps
+
+Each document ends with a `handoff:` YAML block for the next step: spec → design → tasks → review → close. The next step reads the block first and must use every item in it. The review ends with a traceability matrix (AC → design → task → test → result), so a requirement cannot get lost between steps. If an approved document changes, the skill sets the affected downstream documents back to draft.
 
 ### Writing style
 
