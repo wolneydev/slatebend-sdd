@@ -7,6 +7,8 @@ status: draft    # draft | approved
 
 Implements `./spec.md`. This design must cover every AC in `./spec.md`.
 
+Reads first: `./spec.md` → **Handoff** (and `./research.md` → **Handoff**, if it exists). Each `must_cover` AC appears in `coverage` below. Each `open_non_blocking` Q gets a default as a `D` entry.
+
 ## Approach
 
 Derived from: [AC IDs, constraints and facts from `./spec.md` that set the shape of the solution].
@@ -66,3 +68,26 @@ Choices local to this feature. A choice that affects the whole project becomes a
 - **Unit:** [behavior tested in isolation]
 - **Integration:** [behavior tested across components or against the database]
 - **Manual:** [check done by hand, or `None.`]
+
+## Handoff → tasks.md
+
+Write this block last. The next step reads this block first. List IDs and new information only. Do not copy text from the sections above.
+
+```yaml
+handoff:
+  from: design.md
+  to: tasks.md
+  summary: "[One sentence: the approach.]"
+  coverage:                # every AC from spec.md → where it is implemented
+    AC1: "[component / interface]"
+    AC2: "[component / interface]"
+  files:
+    - "[path] — new"
+    - "[path] — changed"
+  decisions_to_follow: [D1, D2]
+  tests_required:          # every AC → test level
+    AC1: unit
+    AC2: integration
+  risks_to_watch:
+    - "[risk] → [mitigation]"
+```
